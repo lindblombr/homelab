@@ -5,4 +5,6 @@ resources:
   - grafana-httproute.yaml
   - cloudnative-pg.yaml
   - valkey-operator.yaml
+  - external-secrets.yaml
+  - onepassword-secretstore.yaml
   - stage2.yaml
