@@ -69,6 +69,7 @@ spec:
     replicaCount: 1
     db:
       useExisting: true
+      deployStandalone: false
       endpoint: pg0-rw.litellm.svc.cluster.local
       database: litellm
       secret:
