@@ -1,5 +1,6 @@
 resources:
   - issuer.yaml
   - gateway.yaml
+  - grafana-httproute.yaml
   - onepassword-clustersecretstore.yaml
   - onepassword-test-externalsecret.yaml
