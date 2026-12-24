@@ -83,6 +83,7 @@ spec:
       - valkey0-litellm
     envVars:
       REDIS_CLUSTER_NODES: '[{"host":"valkey-valkey0.litellm.svc.cluster.local","port":6379}]'
+      REDIS_USERNAME: litellm
       STORE_MODEL_IN_DB: "True"
     redis:
       enabled: false
