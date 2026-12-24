@@ -2,6 +2,7 @@ resources:
   - issuer.yaml
   - gateway.yaml
   - grafana-httproute.yaml
+  - litellm-httproute.yaml
   - onepassword-clustersecretstore.yaml
   - pg0.yaml
   - valkey0.yaml
