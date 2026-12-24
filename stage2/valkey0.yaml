@@ -23,6 +23,16 @@ metadata:
 spec:
   shards: 1
   replicasPerShard: 0
+  acl:
+    users:
+      - name: litellm
+        password:
+          type: Secret
+          secret:
+            name: valkey0-litellm
+            keys:
+              - REDIS_PASSWORD
+        permissions: "~* &* +@all"
   resources:
     limits:
       memory: 12Gi
