@@ -2,6 +2,7 @@ resources:
   - cert-manager.yaml
   - envoy-gateway.yaml
   - kube-prometheus-stack.yaml
+  - grafana-httproute.yaml
   - cloudnative-pg.yaml
   - valkey-operator.yaml
   - stage2.yaml

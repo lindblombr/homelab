@@ -16,3 +16,10 @@ spec:
       url: oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack
       ref:
         semver: '93.4.*'
+  values:
+    grafana:
+      enabled: true
+      ingress:
+        enabled: false
+      env:
+        GF_SERVER_ROOT_URL: "https://metrics.lab4t.xyz"
