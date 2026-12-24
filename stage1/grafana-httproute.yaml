@@ -10,7 +10,6 @@ spec:
       kind: Gateway
       name: eg
       namespace: kube-system
-      sectionName: http
   hostnames:
     - metrics.lab4t.xyz
   rules:
