@@ -1,0 +1,89 @@
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: valkey0-litellm
+  namespace: litellm
+spec:
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: onepassword
+  target:
+    name: valkey0-litellm
+    creationPolicy: Owner
+  data:
+    - secretKey: REDIS_PASSWORD
+      remoteRef:
+        key: valkey0-litellm/password
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: litellm-master-key-secret
+  namespace: litellm
+spec:
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: onepassword
+  target:
+    name: litellm-master-key-secret
+    creationPolicy: Owner
+  data:
+    - secretKey: master-key
+      remoteRef:
+        key: litellm/master-key
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: litellm-env
+  namespace: litellm
+spec:
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: onepassword
+  target:
+    name: litellm-env
+    creationPolicy: Owner
+  data:
+    - secretKey: LITELLM_SALT_KEY
+      remoteRef:
+        key: litellm/salt-key
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: litellm
+  namespace: default
+spec:
+  interval: 30m
+  targetNamespace: litellm
+  chart:
+    kind: OCIRepository
+    spec:
+      interval: 6h
+      url: oci://ghcr.io/berriai/litellm-helm
+      ref:
+        semver: '1.110.4'
+  values:
+    replicaCount: 1
+    db:
+      useExisting: true
+      endpoint: pg0-rw.litellm.svc.cluster.local
+      database: litellm
+      secret:
+        name: pg0-litellm
+        usernameKey: username
+        passwordKey: password
+    masterkeySecretName: litellm-master-key-secret
+    masterkeySecretKey: master-key
+    environmentSecrets:
+      - litellm-env
+      - valkey0-litellm
+    envVars:
+      REDIS_CLUSTER_NODES: valkey-valkey0.litellm.svc.cluster.local:6379
+      STORE_MODEL_IN_DB: "True"
+    redis:
+      enabled: false
+      coordination:
+        enabled: false

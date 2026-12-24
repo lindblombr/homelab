@@ -5,4 +5,5 @@ resources:
   - onepassword-clustersecretstore.yaml
   - pg0.yaml
   - valkey0.yaml
+  - litellm.yaml
   - onepassword-test-externalsecret.yaml
