@@ -2,3 +2,4 @@ resources:
   - issuer.yaml
   - gateway.yaml
   - onepassword-secretstore.yaml
+  - onepassword-test-externalsecret.yaml
