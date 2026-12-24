@@ -64,4 +64,11 @@ spec:
     name: http-metrics
     port: 8080
     protocol: HTTP
+  - allowedRoutes:
+      namespaces:
+        from: All
+    hostname: gateway.lab4t.xyz
+    name: http-gateway
+    port: 8080
+    protocol: HTTP
 
