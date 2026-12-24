@@ -4,4 +4,5 @@ resources:
   - grafana-httproute.yaml
   - onepassword-clustersecretstore.yaml
   - pg0.yaml
+  - valkey0.yaml
   - onepassword-test-externalsecret.yaml
