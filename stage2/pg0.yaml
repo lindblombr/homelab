@@ -1,0 +1,74 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: litellm
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pg0-hostpath
+spec:
+  capacity:
+    storage: 100Gi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: hostpath
+  hostPath:
+    path: /data/hostPath/pg0
+    type: DirectoryOrCreate
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: pg0-litellm
+  namespace: litellm
+spec:
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: onepassword
+  target:
+    name: pg0-litellm
+    creationPolicy: Owner
+    template:
+      type: kubernetes.io/basic-auth
+      data:
+        username: litellm
+        password: "{{ .password }}"
+  data:
+    - secretKey: password
+      remoteRef:
+        key: pg0-litellm/password
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: pg0
+  namespace: litellm
+spec:
+  instances: 1
+  bootstrap:
+    initdb:
+      database: litellm
+      owner: litellm
+      secret:
+        name: pg0-litellm
+  storage:
+    pvcTemplate:
+      accessModes:
+        - ReadWriteOnce
+      storageClassName: hostpath
+      volumeMode: Filesystem
+      volumeName: pg0-hostpath
+      resources:
+        requests:
+          storage: 100Gi
+  resources:
+    limits:
+      memory: 8Gi
+      cpu: "6"
+    requests:
+      memory: 6Gi
+      cpu: "4"
