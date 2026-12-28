@@ -1,0 +1,7 @@
+# lab4t-web
+
+Helm chart for the lab4t static site. Caddy serves content baked into the
+`registry.lab4t.xyz/lab4t-web` container image at `/web`.
+
+The image is pulled through the `lab4t-registry` pull secret. TLS and
+authentication terminate at the edge reverse proxy.
