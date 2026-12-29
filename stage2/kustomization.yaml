@@ -6,5 +6,6 @@ resources:
   - pg0.yaml
   - valkey0.yaml
   - onepassword-test-externalsecret.yaml
+  - lab4t-web.yaml
 # - litellm.yaml
 # - litellm-httproute.yaml

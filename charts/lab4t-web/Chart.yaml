@@ -1,0 +1,15 @@
+apiVersion: v2
+name: lab4t-web
+description: >
+  Serve the lab4t static site from a Caddy container image with content baked
+  in at /web. The image is pulled from registry.lab4t.xyz and served by Caddy
+  over plain HTTP; TLS/auth terminate at the edge reverse proxy.
+type: application
+version: 0.1.0
+appVersion: "2.11.9"
+keywords:
+  - caddy
+  - static-site
+  - container-image
+maintainers:
+  - name: macaddy
