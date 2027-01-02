@@ -18,11 +18,13 @@ spec:
       labels:
         instance: bigmac
         cluster: bigmac
+        job: node-exporter
     - targets:
         - 192.168.5.34:9100
       labels:
         instance: bigmac
         cluster: bigmac
+        job: node-exporter
   metricsPath: /metrics
   scheme: http
   scrapeInterval: 30s
